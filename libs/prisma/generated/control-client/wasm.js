@@ -92,16 +92,18 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
   Serializable: 'Serializable'
 });
 
-exports.Prisma.EmployeeScalarFieldEnum = {
+exports.Prisma.TenantScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  email: 'email'
+  slug: 'slug',
+  dbUrl: 'dbUrl',
+  status: 'status',
+  createdAt: 'createdAt'
 };
 
-exports.Prisma.InvoiceScalarFieldEnum = {
+exports.Prisma.UserScalarFieldEnum = {
   id: 'id',
-  amount: 'amount',
-  createdAt: 'createdAt'
+  email: 'email'
 };
 
 exports.Prisma.SortOrder = {
@@ -116,8 +118,8 @@ exports.Prisma.QueryMode = {
 
 
 exports.Prisma.ModelName = {
-  Employee: 'Employee',
-  Invoice: 'Invoice'
+  Tenant: 'Tenant',
+  User: 'User'
 };
 /**
  * Create the Client
@@ -130,7 +132,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "/Users/brownmemoye/practice/nest/erpsx-be/generated/tenant-client",
+      "value": "/Users/brownmemoye/practice/nest/erpsx-be/libs/prisma/generated/control-client",
       "fromEnvVar": null
     },
     "config": {
@@ -144,13 +146,13 @@ const config = {
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "/Users/brownmemoye/practice/nest/erpsx-be/libs/prisma/tenant/schema.prisma",
+    "sourceFilePath": "/Users/brownmemoye/practice/nest/erpsx-be/libs/prisma/src/control/schema.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {
     "rootEnvPath": null
   },
-  "relativePath": "../../libs/prisma/tenant",
+  "relativePath": "../../src/control",
   "clientVersion": "6.17.1",
   "engineVersion": "272a37d34178c2894197e17273bf937f25acdeac",
   "datasourceNames": [
@@ -166,13 +168,13 @@ const config = {
       }
     }
   },
-  "inlineSchema": "datasource db {\n  provider = \"postgresql\"\n  url      = env(\"DATABASE_URL\") // replaced at migration/deploy time\n}\n\ngenerator client {\n  provider = \"prisma-client-js\"\n  output   = \"../../../generated/tenant-client\"\n}\n\nmodel Employee {\n  id    String @id @default(cuid())\n  name  String\n  email String @unique\n  // ...\n}\n\nmodel Invoice {\n  id        String   @id @default(cuid())\n  amount    Float\n  createdAt DateTime @default(now())\n  // ...\n}\n",
-  "inlineSchemaHash": "ebcc028489c2e089af626c05b547512a0b50ecc0a11499fae86882af070cbcff",
+  "inlineSchema": "datasource db {\n  provider = \"postgresql\"\n  url      = env(\"DATABASE_URL\")\n}\n\ngenerator client {\n  provider = \"prisma-client-js\"\n  output   = \"../../generated/control-client\"\n}\n\nmodel Tenant {\n  id        String   @id @default(cuid())\n  name      String\n  slug      String   @unique\n  dbUrl     String\n  status    String\n  createdAt DateTime @default(now())\n}\n\nmodel User {\n  id    String @id @default(cuid())\n  email String @unique\n  // ...\n}\n",
+  "inlineSchemaHash": "10a29211de7b7105de4968e32c2deb2b39e555380466482ee91c465bffe48b56",
   "copyEngine": true
 }
 config.dirname = '/'
 
-config.runtimeDataModel = JSON.parse("{\"models\":{\"Employee\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"email\",\"kind\":\"scalar\",\"type\":\"String\"}],\"dbName\":null},\"Invoice\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"amount\",\"kind\":\"scalar\",\"type\":\"Float\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":null}},\"enums\":{},\"types\":{}}")
+config.runtimeDataModel = JSON.parse("{\"models\":{\"Tenant\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"slug\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"dbUrl\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"status\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":null},\"User\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"email\",\"kind\":\"scalar\",\"type\":\"String\"}],\"dbName\":null}},\"enums\":{},\"types\":{}}")
 defineDmmfProperty(exports.Prisma, config.runtimeDataModel)
 config.engineWasm = {
   getRuntime: async () => require('./query_engine_bg.js'),

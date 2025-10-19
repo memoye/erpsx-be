@@ -131,7 +131,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "/Users/brownmemoye/practice/nest/erpsx-be/generated/tenant-client",
+      "value": "/Users/brownmemoye/practice/nest/erpsx-be/libs/prisma/generated/tenant-client",
       "fromEnvVar": null
     },
     "config": {
@@ -145,13 +145,13 @@ const config = {
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "/Users/brownmemoye/practice/nest/erpsx-be/libs/prisma/tenant/schema.prisma",
+    "sourceFilePath": "/Users/brownmemoye/practice/nest/erpsx-be/libs/prisma/src/tenant/schema.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {
     "rootEnvPath": null
   },
-  "relativePath": "../../libs/prisma/tenant",
+  "relativePath": "../../src/tenant",
   "clientVersion": "6.17.1",
   "engineVersion": "272a37d34178c2894197e17273bf937f25acdeac",
   "datasourceNames": [
@@ -167,8 +167,8 @@ const config = {
       }
     }
   },
-  "inlineSchema": "datasource db {\n  provider = \"postgresql\"\n  url      = env(\"DATABASE_URL\") // replaced at migration/deploy time\n}\n\ngenerator client {\n  provider = \"prisma-client-js\"\n  output   = \"../../../generated/tenant-client\"\n}\n\nmodel Employee {\n  id    String @id @default(cuid())\n  name  String\n  email String @unique\n  // ...\n}\n\nmodel Invoice {\n  id        String   @id @default(cuid())\n  amount    Float\n  createdAt DateTime @default(now())\n  // ...\n}\n",
-  "inlineSchemaHash": "ebcc028489c2e089af626c05b547512a0b50ecc0a11499fae86882af070cbcff",
+  "inlineSchema": "datasource db {\n  provider = \"postgresql\"\n  url      = env(\"DATABASE_URL\") // replaced at migration/deploy time\n}\n\ngenerator client {\n  provider = \"prisma-client-js\"\n  output   = \"../../generated/tenant-client\"\n}\n\nmodel Employee {\n  id    String @id @default(cuid())\n  name  String\n  email String @unique\n  // ...\n}\n\nmodel Invoice {\n  id        String   @id @default(cuid())\n  amount    Float\n  createdAt DateTime @default(now())\n  // ...\n}\n",
+  "inlineSchemaHash": "8d51dfea15f1c9a9664113cf37c7ed10ddacb9ea637fada06ea3c41abb01b0bb",
   "copyEngine": true
 }
 
@@ -177,8 +177,8 @@ const fs = require('fs')
 config.dirname = __dirname
 if (!fs.existsSync(path.join(__dirname, 'schema.prisma'))) {
   const alternativePaths = [
-    "generated/tenant-client",
-    "tenant-client",
+    "libs/prisma/generated/tenant-client",
+    "prisma/generated/tenant-client",
   ]
   
   const alternativePath = alternativePaths.find((altPath) => {
@@ -208,7 +208,7 @@ Object.assign(exports, Prisma)
 
 // file annotations for bundling tools to include these files
 path.join(__dirname, "libquery_engine-darwin-arm64.dylib.node");
-path.join(process.cwd(), "generated/tenant-client/libquery_engine-darwin-arm64.dylib.node")
+path.join(process.cwd(), "libs/prisma/generated/tenant-client/libquery_engine-darwin-arm64.dylib.node")
 // file annotations for bundling tools to include these files
 path.join(__dirname, "schema.prisma");
-path.join(process.cwd(), "generated/tenant-client/schema.prisma")
+path.join(process.cwd(), "libs/prisma/generated/tenant-client/schema.prisma")

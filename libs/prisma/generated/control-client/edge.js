@@ -132,7 +132,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "/Users/brownmemoye/practice/nest/erpsx-be/generated/control-client",
+      "value": "/Users/brownmemoye/practice/nest/erpsx-be/libs/prisma/generated/control-client",
       "fromEnvVar": null
     },
     "config": {
@@ -146,13 +146,13 @@ const config = {
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "/Users/brownmemoye/practice/nest/erpsx-be/libs/prisma/control/schema.prisma",
+    "sourceFilePath": "/Users/brownmemoye/practice/nest/erpsx-be/libs/prisma/src/control/schema.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {
     "rootEnvPath": null
   },
-  "relativePath": "../../libs/prisma/control",
+  "relativePath": "../../src/control",
   "clientVersion": "6.17.1",
   "engineVersion": "272a37d34178c2894197e17273bf937f25acdeac",
   "datasourceNames": [
@@ -168,8 +168,8 @@ const config = {
       }
     }
   },
-  "inlineSchema": "datasource db {\n  provider = \"postgresql\"\n  url      = env(\"DATABASE_URL\")\n}\n\ngenerator client {\n  provider = \"prisma-client-js\"\n  output   = \"../../../generated/control-client\"\n}\n\nmodel Tenant {\n  id        String   @id @default(cuid())\n  name      String\n  slug      String   @unique\n  dbUrl     String\n  status    String\n  createdAt DateTime @default(now())\n}\n\nmodel User {\n  id    String @id @default(cuid())\n  email String @unique\n  // ...\n}\n",
-  "inlineSchemaHash": "e2d84e7e3aff3e247d5f1d6461224ca0b6444e875573dd7657fe63ec58894a94",
+  "inlineSchema": "datasource db {\n  provider = \"postgresql\"\n  url      = env(\"DATABASE_URL\")\n}\n\ngenerator client {\n  provider = \"prisma-client-js\"\n  output   = \"../../generated/control-client\"\n}\n\nmodel Tenant {\n  id        String   @id @default(cuid())\n  name      String\n  slug      String   @unique\n  dbUrl     String\n  status    String\n  createdAt DateTime @default(now())\n}\n\nmodel User {\n  id    String @id @default(cuid())\n  email String @unique\n  // ...\n}\n",
+  "inlineSchemaHash": "10a29211de7b7105de4968e32c2deb2b39e555380466482ee91c465bffe48b56",
   "copyEngine": true
 }
 config.dirname = '/'
